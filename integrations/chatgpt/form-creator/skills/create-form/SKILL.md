@@ -11,7 +11,9 @@ Use the tools on this plugin's `jotform` connection. Follow the current input sc
 
 - For a new form, call `create_form` once. Put the user's title, questions, required fields, language and design constraints in `description`. Use `workspace_type="personal"` and `team_id=""` by default. Resolve a named team with `get_teams` and use its numeric ID as a string with `workspace_type="team"`. Clarify ambiguous teams.
 - To duplicate an existing Jotform, pass its verified form URL as `form_url` to `clone_form`. When necessary, find it with `search` and `product_type=["form"]`. For a public Google Forms respondent or forms.gle link, use `import_form_from_url` with `url`. Import only the structure. Apply any requested edits to the new ID.
-- Use `create_quiz` for scored assessments and `edit_form` for changes to an existing form. Do not invoke other product tools for signature agreements, portals or workflows.
+- Use `create_quiz` for scored assessments and `edit_form` for changes to an existing form.
+
+If the user also requests another Jotform action, use the matching tool advertised by this connection. For example, use `create_workflow` for a requested approval workflow after verifying the new form ID. Check the live schema and only perform the steps the user requested.
 
 ## Attachments
 

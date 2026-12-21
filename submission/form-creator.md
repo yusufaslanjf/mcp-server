@@ -1,6 +1,8 @@
 # Form Creator for OpenAI
 
-The package lives in [integrations/chatgpt/form-creator](../integrations/chatgpt/form-creator/). Its manifest, skills, assets and version belong to this plugin. The package uses the existing ChatGPT service. The service can expose additional tools depending on the account. Review the authenticated tool inventory before submitting.
+The package lives in [integrations/chatgpt/form-creator](../integrations/chatgpt/form-creator/). Its manifest, skills, assets and version belong to this plugin. Form Creator and Jotform in ChatGPT share the same [MCP server](../integrations/chatgpt/form-creator/mcp.json). The server provides the tool list dynamically.
+
+Before submission, compare both connections using the same account, workspace and OAuth scopes. Check every page of `tools/list` for matching names, schemas and annotations. Account features can affect the results.
 
 ## Test locally
 

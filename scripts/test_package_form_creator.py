@@ -57,6 +57,18 @@ class FormCreatorBuild(unittest.TestCase):
         self.build()
         self.assertEqual(first, self.output.read_bytes())
 
+    def test_jotform_tool_access(self):
+        self.build()
+        with ZipFile(self.output) as bundle:
+            mcp = json.loads(bundle.read("mcp.json"))
+            self.assertEqual(set(mcp["mcpServers"]), {"jotform"})
+            server = mcp["mcpServers"]["jotform"]
+            self.assertEqual(server["url"], "https://mcp.jotform.com/chatgpt-v6-app")
+            self.assertEqual(server["type"], "streamable-http")
+            options = server["extensions"]["com.openai"]
+            self.assertEqual(set(options), {"auth"})
+            self.assertEqual(options["auth"]["baseScopes"], ["full"])
+
     def test_unexpected_files_block_export(self):
         (self.source / ".app.json").write_text("{}")
         result = self.build(check=False)

@@ -15,6 +15,6 @@ Check the returned status before sharing. If the result is a draft, follow the p
 
 ## Connection
 
-The plugin connects to [Jotform MCP](https://www.jotform.com/mcp/) through OAuth. Your Jotform permissions determine which forms and responses you can access. Only select files you want to transfer to Jotform.
+Form Creator uses the same [Jotform MCP](https://www.jotform.com/mcp/) connection as Jotform in ChatGPT. Sign in through OAuth. Your account permissions and enabled features determine which tools are available. Only select files you want to transfer to Jotform.
 
 [Support](https://www.jotform.com/answers/) · [Privacy](https://www.jotform.com/privacy/) · [Terms](https://www.jotform.com/terms/) · [License](LICENSE)

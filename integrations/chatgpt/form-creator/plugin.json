@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "form-creator",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Create and edit Jotform forms from a prompt or attachment in ChatGPT. Build quizzes, preview forms and analyze responses.",
   "author": {
     "name": "Jotform Inc.",
@@ -95,7 +95,7 @@
       },
       "publication": {
         "countries": [],
-        "release_notes": "Form Creator for ChatGPT now supports file-based creation and editing, scored quizzes, form previews and response analysis across multiple batches."
+        "release_notes": "Form Creator uses the same MCP connection as Jotform in ChatGPT. Form creation can now continue into other requested Jotform actions available to the connected account."
       }
     }
   }
