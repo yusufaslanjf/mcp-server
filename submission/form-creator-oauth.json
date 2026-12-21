@@ -1,0 +1,12 @@
+{
+  "type": "oauth",
+  "authorizationUrl": "https://oauth2.jotform.com/authorize",
+  "tokenUrl": "https://oauth2.jotform.com/token",
+  "registrationUrl": "https://oauth2.jotform.com/register-public-client",
+  "client": {
+    "mode": "dcr"
+  },
+  "baseScopes": [
+    "full"
+  ]
+}

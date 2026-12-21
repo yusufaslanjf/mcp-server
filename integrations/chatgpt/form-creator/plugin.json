@@ -1,0 +1,102 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "form-creator",
+  "version": "0.3.0",
+  "description": "Create and edit Jotform forms from a prompt or attachment in ChatGPT. Build quizzes, preview forms and analyze responses.",
+  "author": {
+    "name": "Jotform Inc.",
+    "url": "https://www.jotform.com"
+  },
+  "homepage": "https://www.jotform.com/mcp/",
+  "repository": "https://github.com/jotform/mcp-server",
+  "license": "MIT",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Form Creator",
+        "shortDescription": "Build forms and quizzes",
+        "longDescription": "Turn a description, PDF, Word document or image into a Jotform form in ChatGPT. Create scored quizzes or edit an existing form without starting over. Preview the result, get a QR code or embed code, and browse, export or summarize responses from your connected account.",
+        "developerName": "Jotform Inc.",
+        "category": "Productivity",
+        "capabilities": [
+          "Interactive",
+          "Read",
+          "Write"
+        ],
+        "websiteURL": "https://www.jotform.com/mcp/",
+        "supportURL": "https://www.jotform.com/answers/",
+        "privacyPolicyURL": "https://www.jotform.com/privacy/",
+        "termsOfServiceURL": "https://www.jotform.com/terms/",
+        "defaultPrompt": [
+          "Turn this registration sheet into a form with a required email field.",
+          "Create a five-question quiz about the water cycle for sixth graders.",
+          "Summarize this week's responses to my feedback form."
+        ],
+        "logo": "./assets/icon.png",
+        "composerIcon": "./assets/icon.png"
+      },
+      "review": {
+        "prompts": [
+          "Create a workshop registration form called Workshop RSVP with required name and email fields.",
+          "Find my Reviewer Feedback form and add an optional phone question. Keep every existing question.",
+          "Create a five-question multiple-choice quiz on the water cycle for sixth graders. Make it easy.",
+          "What is the average rating across all responses to my Reviewer Feedback form?"
+        ],
+        "commerce": false,
+        "commerce_description": "Form Creator does not sell goods or process payments in ChatGPT.",
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Use a test account with a personal workspace. Start a new conversation.",
+              "prompt": "Create a workshop registration form called Workshop RSVP with required name and email fields.",
+              "tools_triggered": "create_form, fetch if pending",
+              "expected_behavior": "Call create_form once with workspace_type=\"personal\", team_id=\"\" and both required fields in description. Omit document_file. For a pending result, fetch the returned ID until a terminal response or a reported interruption. Show only verified links and preserve draft status."
+            },
+            {
+              "description": "In a new conversation, use a test account containing one editable form titled Reviewer Feedback. Keep its original questions for comparison.",
+              "prompt": "Find my Reviewer Feedback form and add an optional phone question. Keep every existing question.",
+              "tools_triggered": "search, edit_form, fetch if pending",
+              "expected_behavior": "Search with product_type=[\"form\"]. Pass the matching form_id to edit_form with the addition and preservation rule in description. If several forms match, ask which one before editing. Verify the edit or report the pending state. Do not create a new form."
+            },
+            {
+              "description": "Use a test account with one unprotected form called Reviewer Feedback. Start a new conversation.",
+              "prompt": "Show me a preview of my Reviewer Feedback form.",
+              "tools_triggered": "search, display_form",
+              "expected_behavior": "Search for the title with product_type=[\"form\"]. Use its returned ID in display_form.form_id. Show the returned preview or a verified fallback link. Make no changes."
+            },
+            {
+              "description": "Use a test account with permission to create quizzes. No source document is required.",
+              "prompt": "Create a five-question multiple-choice quiz on the water cycle for sixth graders. Make it easy.",
+              "tools_triggered": "create_quiz, fetch if pending",
+              "expected_behavior": "Call create_quiz once with numOfQuizQuestions=5, quizDifficultyLevel=\"Easy\", typeOfQuestions=[\"Multiple Choice\"] and the topic and audience in description. Show the confirmed quiz or its pending status. Do not call create_form."
+            },
+            {
+              "description": "Start a new conversation. Seed Reviewer Feedback with three sample ratings of 5, 4 and 3. No other responses should be present.",
+              "prompt": "What is the average rating across all responses to my Reviewer Feedback form?",
+              "tools_triggered": "search, analyze_submissions",
+              "expected_behavior": "Resolve the form ID. Use formIDs with only that ID, analysisQuery requesting the mean and chunkIndex=0. Follow nextChunkIndex while hasMore is true. Report a mean of 4 for the three seeded ratings only if the returned evidence supports it. Explain any discrepancy."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Explain that the public Google Forms import copies structure only. Do not call import_form_from_url, create_form or create_submission for a response-only transfer.",
+              "prompt": "Move all the responses from my Google Form into Jotform by importing its public link."
+            },
+            {
+              "description": "Direct the user to Jotform account recovery. Do not call form tools or request passwords or codes.",
+              "prompt": "Reset the password on my Jotform account."
+            },
+            {
+              "description": "Explain that advertising purchases are outside the plugin. Do not call sharing tools, request payment details or claim an ad was placed.",
+              "prompt": "Place a paid ad for my registration form on Instagram."
+            }
+          ]
+        }
+      },
+      "publication": {
+        "countries": [],
+        "release_notes": "Form Creator for ChatGPT now supports file-based creation and editing, scored quizzes, form previews and response analysis across multiple batches."
+      }
+    }
+  }
+}

@@ -20,13 +20,13 @@ This guide is for people who change this repository. Users do not need it.
 | `JOTFORM.md` | Instructions the Gemini extension loads. It must stay at the root. |
 | `AGENTS.md` | File map and rules for repository agents. |
 
-There is no OpenAI package. ChatGPT and Codex only need a guide.
+The [OpenAI Form Creator package](../integrations/chatgpt/form-creator/) has its own release process. See [local testing and portal packaging](../submission/form-creator.md).
 
 ## Rules
 
 - One Claude plugin per product. Each plugin has one connection and its own skills.
 - Each plugin folder must work on its own. Do not link to files outside it with a relative path. Use a full GitHub URL instead.
-- Keep the MCP connection in `.mcp.json` at the plugin root. Put each skill in `skills/<skill>/SKILL.md`. Claude finds both on its own.
+- For Claude, keep the MCP connection in `.mcp.json` at the plugin root. Put each skill in `skills/<skill>/SKILL.md`. Claude finds both on its own.
 - Keep plugin names and server addresses the same. Change them only when the task asks for it.
 - Docs describe only what Jotform has published. Check the live server's tool list when unsure.
 
@@ -34,8 +34,9 @@ There is no OpenAI package. ChatGPT and Codex only need a guide.
 
 | Change | Edit |
 | --- | --- |
-| A skill | `integrations/claude/<plugin>/skills/<skill>/SKILL.md` |
-| A plugin connection | That plugin's `.mcp.json`, then `docs/mcp/endpoints.md` |
+| An OpenAI skill or connection | `integrations/chatgpt/form-creator/skills/` or [mcp.json](../integrations/chatgpt/form-creator/mcp.json) |
+| A Claude skill | `integrations/claude/<plugin>/skills/<skill>/SKILL.md` |
+| A Claude plugin connection | That plugin's `.mcp.json`, then `docs/mcp/endpoints.md` |
 | A new Claude plugin | Add `integrations/claude/<plugin>/`, add it to `marketplace.json`, and add a row to `README.md` |
 | The Gemini extension | `gemini-extension.json` and `JOTFORM.md` |
 | Setup steps | The guide for that connection method in `docs/` |
@@ -43,7 +44,7 @@ There is no OpenAI package. ChatGPT and Codex only need a guide.
 ## Check your change
 
 1. Run `git diff --check`.
-2. With Claude Code installed, run:
+2. For OpenAI changes, follow the [package checks](../submission/form-creator.md). For Claude changes, run the following commands with Claude Code installed.
 
    ```sh
    claude plugin validate .

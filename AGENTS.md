@@ -22,9 +22,9 @@ This repository documents Jotform's hosted MCP servers and packages them for AI 
 - Describe only published services. Check [Jotform MCP](https://www.jotform.com/mcp/), the [developer reference](https://www.jotform.com/developers/mcp/), and the live server's tool list. Flag conflicting claims instead of guessing.
 - Plugin manifests are the source for endpoints. Keep `docs/mcp/endpoints.md` aligned with them. The Gemini `/default` route is the same main server as `https://mcp.jotform.com`.
 - One Claude plugin per product. Each plugin has one connection and its own skills. Each plugin folder works on its own; link to other plugins with a full GitHub URL.
-- Keep the MCP connection in `.mcp.json` at the plugin root and each skill in `skills/<skill>/SKILL.md`. Claude Code did not detect connections declared inline in `plugin.json`.
+- For Claude, keep the MCP connection in `.mcp.json` at the plugin root and each skill in `skills/<skill>/SKILL.md`. Claude Code did not detect connections declared inline in `plugin.json`.
 - Keep `gemini-extension.json` and `JOTFORM.md` at the root. Keep plugin names and server addresses unless the task changes them.
-- There is no OpenAI package. Describe only routes that exist.
+- Keep Form Creator for OpenAI self-contained in `integrations/chatgpt/form-creator/`. Use its own skill files and root `mcp.json`. See `submission/form-creator.md` for the upload build.
 
 ## Verify changes
 
